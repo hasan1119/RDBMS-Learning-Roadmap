@@ -1,18 +1,52 @@
 
-# SQL Bootcamp Master Cheatsheet  
-Generated from your **practice notes** and **video subtitles**.
+# 🌟 **SQL Master Cheatsheet — Advanced Edition**  
+*With icons, diagrams, and enhanced formatting*  
 
 ---
 
-# 1. SELECT Statements
+# 📚 **Table of Contents**
+1. [🔍 SELECT](#-select)  
+2. [🎯 SELECT DISTINCT](#-select-distinct)  
+3. [🔢 COUNT](#-count)  
+4. [⚡ WHERE](#-where)  
+5. [📊 ORDER BY](#-order-by)  
+6. [📉 LIMIT](#-limit)  
+7. [🔁 BETWEEN](#-between)  
+8. [📌 IN / NOT IN](#-in--not-in)  
+9. [🔎 LIKE / ILIKE](#-like--ilike)  
+10. [🧮 Aggregate Functions](#-aggregate-functions)  
+11. [🧱 GROUP BY](#-group-by)  
+12. [🧹 HAVING](#-having)  
+13. [🔗 JOINS (With Diagrams)](#-joins-with-diagrams)  
+14. [🏷 Aliasing](#-aliasing)  
+15. [🔤 String Functions](#-string-functions)  
+16. [⏳ Date & Time Functions](#-date--time-functions)  
+17. [🧠 CASE Statements](#-case-statements)  
+18. [🌀 Subqueries](#-subqueries)  
+19. [✏️ INSERT / UPDATE / DELETE](#️-insert--update--delete)  
+20. [🏗 CREATE TABLE](#-create-table)  
+21. [🛠 ALTER TABLE](#-alter-table)  
+22. [🔒 Constraints](#-constraints)  
+23. [⚠ NULL Handling](#-null-handling)  
+24. [👓 Views](#-views)  
+25. [⚙ SQL Execution Order](#-sql-execution-order)  
+26. [📝 Practice Problems](#-practice-problems)  
 
-### Basic SELECT
+---
+
+# 🔍 SELECT
+Retrieve data from a table.
+
 ```sql
 SELECT first_name, last_name, email
 FROM customer;
 ```
 
-### SELECT DISTINCT
+---
+
+# 🎯 SELECT DISTINCT
+Returns only **unique** values.
+
 ```sql
 SELECT DISTINCT rental_rate
 FROM film;
@@ -20,215 +54,138 @@ FROM film;
 
 ---
 
-# 2. COUNT() — Counting Rows & Values
+# 🔢 COUNT
+Count rows or unique values.
+
 ```sql
 SELECT COUNT(*) FROM film;
-SELECT COUNT(first_name) FROM customer;
-SELECT COUNT(last_name) FROM customer;
-
 SELECT COUNT(DISTINCT first_name) FROM customer;
-SELECT COUNT(DISTINCT rating) FROM film;
-SELECT COUNT(DISTINCT release_year) FROM film;
 ```
 
 ---
 
-# 3. WHERE Clause — Filtering Data
+# ⚡ WHERE
+Filters rows **before** grouping.
 
-### Basic Filters
-```sql
-SELECT * FROM customer WHERE first_name = 'Mary';
-SELECT * FROM film WHERE rental_rate < 1;
-SELECT * FROM film WHERE replacement_cost <= 10;
-```
-
-### Combining Conditions
 ```sql
 SELECT * FROM film
 WHERE replacement_cost <= 10 AND rating = 'R';
-
-SELECT * FROM film
-WHERE rating = 'R' OR rating = 'PG-13';
-
-SELECT COUNT(*) FROM film
-WHERE rating != 'R' OR rating = 'PG-13';
-```
-
-### Finding Specific Records
-```sql
-SELECT email FROM customer
-WHERE first_name='Nancy' AND last_name='Thomas';
-
-SELECT description FROM film
-WHERE title='Outlaw Hanky';
-
-SELECT phone FROM address
-WHERE address='259 Ipoh Drive';
 ```
 
 ---
 
-# 4. ORDER BY — Sorting Results
+# 📊 ORDER BY
+Sort ascending or descending.
+
 ```sql
-SELECT * FROM customer ORDER BY first_name;
 SELECT * FROM customer ORDER BY first_name ASC;
-
-SELECT first_name, last_name, store_id
-FROM customer
-ORDER BY first_name ASC, store_id DESC;
 ```
 
 ---
 
-# 5. LIMIT — Restricting Results
+# 📉 LIMIT
+Limit how many rows are returned.
+
 ```sql
 SELECT * FROM payment
-WHERE amount != 0.00
 ORDER BY payment_date DESC
 LIMIT 3;
-
-SELECT customer_id
-FROM payment
-ORDER BY payment_date ASC
-LIMIT 10;
-
-SELECT title, length
-FROM film
-ORDER BY length ASC
-LIMIT 10;
-
-SELECT COUNT(title) FROM film WHERE length <= 50;
 ```
 
 ---
 
-# 6. BETWEEN
-```sql
-SELECT * FROM payment WHERE amount BETWEEN 8 AND 9;
-SELECT * FROM payment WHERE amount NOT BETWEEN 8 AND 9;
+# 🔁 BETWEEN
+Range filtering.
 
-SELECT * FROM payment
-WHERE payment_date BETWEEN '2007-02-01' AND '2007-02-15';
-```
-
----
-
-# 7. IN / NOT IN
 ```sql
 SELECT * FROM payment
-WHERE amount IN (0.99, 1.99)
-LIMIT 10;
+WHERE amount BETWEEN 8 AND 9;
+```
 
+---
+
+# 📌 IN / NOT IN
+Multiple-value filtering.
+
+```sql
 SELECT * FROM payment
-WHERE amount NOT IN (0.99, 1.99)
-LIMIT 10;
+WHERE amount IN (0.99, 1.99);
 ```
 
 ---
 
-# 8. LIKE & ILIKE — Pattern Matching
+# 🔎 LIKE / ILIKE
+Pattern matching.
 
-### Case-sensitive LIKE
 ```sql
 SELECT * FROM customer
-WHERE first_name LIKE 'J%' AND last_name LIKE '%s';
-```
-
-### Case-insensitive ILIKE
-```sql
-SELECT * FROM customer
-WHERE first_name ILIKE 'J%' AND last_name ILIKE '%s';
-```
-
-### Negation
-```sql
-SELECT * FROM customer
-WHERE first_name NOT ILIKE 'J%' AND last_name NOT ILIKE '%h';
+WHERE first_name ILIKE 'J%';
 ```
 
 ---
 
-# 9. General Challenges (From course exercises)
+# 🧮 Aggregate Functions
+| Function | Purpose |
+|---------|---------|
+| `SUM()` | Total |
+| `AVG()` | Average |
+| `MIN()` | Minimum |
+| `MAX()` | Maximum |
+| `COUNT()` | Count |
+
 ```sql
-SELECT COUNT(*) FROM actor WHERE first_name LIKE 'P%';
-
-SELECT COUNT(DISTINCT district) FROM address;
-
-SELECT COUNT(*) FROM film
-WHERE rating = 'R' AND replacement_cost BETWEEN 5 AND 15;
-
-SELECT COUNT(*) FROM film
-WHERE title LIKE '%Truman%';
-```
-
----
-
-# 10. Aggregation Functions (MIN, MAX, AVG, SUM)
-```sql
-SELECT MIN(replacement_cost) FROM film;
-SELECT MAX(replacement_cost) FROM film;
-SELECT AVG(replacement_cost) FROM film;
-SELECT ROUND(AVG(replacement_cost), 2) FROM film;
-SELECT SUM(replacement_cost) FROM film;
-SELECT COUNT(*) FROM film;
-```
-
----
-
-# 11. GROUP BY — Aggregation by Category
-
-### Sum & Count per Customer
-```sql
-SELECT customer_id, SUM(amount), COUNT(amount)
-FROM payment
-GROUP BY customer_id
-ORDER BY customer_id;
-```
-
-### Multiple Groupings
-```sql
-SELECT customer_id, staff_id, SUM(amount)
-FROM payment
-GROUP BY customer_id, staff_id
-ORDER BY customer_id;
-```
-
-### Group by Date
-```sql
-SELECT DATE(payment_date), SUM(amount)
-FROM payment
-GROUP BY DATE(payment_date)
-ORDER BY SUM(amount) DESC;
-```
-
-### Staff Payment Count
-```sql
-SELECT staff_id, COUNT(*)
-FROM payment
-GROUP BY staff_id;
-```
-
-### Group by Movie Rating
-```sql
-SELECT rating, ROUND(AVG(replacement_cost))
+SELECT rating, ROUND(AVG(replacement_cost),2)
 FROM film
 GROUP BY rating;
 ```
 
-### Top Paying Customers
-```sql
-SELECT customer_id, SUM(amount)
-FROM payment
-GROUP BY customer_id
-ORDER BY SUM(amount) DESC
-LIMIT 5;
+---
+
+# 🧱 GROUP BY
+
+### 📘 Explanation  
+GROUP BY groups rows that share values in specified columns.
+
+---
+
+## 📊 **GROUP BY Flowchart**
+
+```
+         +-------------+
+         |   TABLE     |
+         +-------------+
+                |
+                v
+        +---------------+
+        |   WHERE       |
+        +---------------+
+                |
+                v
+        +---------------+
+        |   GROUP BY    |
+        +---------------+
+                |
+                v
+        +---------------+
+        | Aggregations  |
+        +---------------+
+                |
+                v
+        +---------------+
+        |   HAVING      |
+        +---------------+
+                |
+                v
+        +---------------+
+        |  ORDER / LIMIT|
+        +---------------+
 ```
 
 ---
 
-# 12. HAVING — Filtering Aggregated Results
+# 🧹 HAVING
+Filters groups **after** aggregation.
 
-### Total Spend > 100
 ```sql
 SELECT customer_id, SUM(amount)
 FROM payment
@@ -236,69 +193,195 @@ GROUP BY customer_id
 HAVING SUM(amount) > 100;
 ```
 
-### Stores with > 300 customers
-```sql
-SELECT store_id, COUNT(customer_id)
-FROM customer
-GROUP BY store_id
-HAVING COUNT(customer_id) > 300;
+---
+
+# 🔗 JOINS (With Diagrams)
+
+### 🧩 INNER JOIN  
+Returns **matching** rows from both tables.
+
+```
+   Table A      Table B
+     ●●●●●   ●●●●●
+        \     /
+         \   /
+          ●●●   ← matching rows
 ```
 
-### Customers with ≥ 40 payments
 ```sql
-SELECT customer_id, COUNT(*)
-FROM payment
-GROUP BY customer_id
-HAVING COUNT(*) >= 40;
-```
-
-### Staff-specific Customer Spending
-```sql
-SELECT customer_id, staff_id, SUM(amount)
-FROM payment
-WHERE staff_id = 2
-GROUP BY customer_id, staff_id
-HAVING SUM(amount) > 100;
+SELECT c.first_name, a.address
+FROM customer c
+INNER JOIN address a ON c.address_id = a.address_id;
 ```
 
 ---
 
-# 13. Key Rules from Video Subtitles
+### 🧩 LEFT JOIN  
+Returns ALL rows from left + matches from right.
 
-### SELECT  
-- Always list only the columns you need.
+```
+LEFT TABLE        RIGHT TABLE
+●●●●●●●●●●     ●●●●●
+●●● MATCHES ●●●
+●●● NON-MATCH (NULL)
+```
 
-### WHERE  
-- Filters rows **before** grouping.
-
-### GROUP BY  
-- Only grouped columns + aggregate functions appear in SELECT.  
-- Every non-aggregated column in SELECT must be in GROUP BY.
-
-### HAVING  
-- Filters results **after** aggregation.
-
-### ORDER BY  
-- Works on both aggregated and non-aggregated columns.
-
-### LIKE/ILIKE  
-- `%` = wildcard  
-- `_` = single character  
-- ILIKE is Postgres-only, case-insensitive.
+```sql
+SELECT c.first_name, p.amount
+FROM customer c
+LEFT JOIN payment p ON c.customer_id = p.customer_id;
+```
 
 ---
 
-# 14. Recommended Query Order (SQL Execution Order)
+### 🧩 FULL OUTER JOIN
 
-1. **FROM**  
-2. **WHERE**  
-3. **GROUP BY**  
-4. **HAVING**  
-5. **SELECT**  
-6. **ORDER BY**  
-7. **LIMIT**
+```
+●●●●●●●●●●●●●●●
+● MATCH ●
+● NONMATCH LEFT ●
+● NONMATCH RIGHT ●
+```
 
 ---
 
-# End of SQL Cheatsheet
-Fully generated from your video subtitles + practice notes.
+# 🏷 Aliasing
+Shorten table names.
+
+```sql
+SELECT c.first_name, p.amount
+FROM customer c
+JOIN payment p ON c.customer_id = p.customer_id;
+```
+
+---
+
+# 🔤 String Functions
+```sql
+SELECT UPPER(first_name), LOWER(last_name) FROM customer;
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM customer;
+```
+
+---
+
+# ⏳ Date & Time Functions
+```sql
+SELECT NOW();
+SELECT DATE(payment_date);
+SELECT EXTRACT(YEAR FROM payment_date);
+```
+
+---
+
+# 🧠 CASE Statements
+Conditional logic inside queries.
+
+```sql
+SELECT title,
+  CASE
+    WHEN rental_rate > 3 THEN 'Premium'
+    ELSE 'Standard'
+  END AS category
+FROM film;
+```
+
+---
+
+# 🌀 Subqueries
+```sql
+SELECT title
+FROM film
+WHERE film_id IN (
+  SELECT film_id FROM inventory WHERE store_id = 2
+);
+```
+
+---
+
+# ✏️ INSERT / UPDATE / DELETE
+
+```sql
+INSERT INTO customer(first_name, last_name)
+VALUES ('John', 'Doe');
+
+UPDATE customer
+SET first_name='Jane'
+WHERE customer_id=5;
+
+DELETE FROM customer
+WHERE customer_id=10;
+```
+
+---
+
+# 🏗 CREATE TABLE
+```sql
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  username VARCHAR(50) UNIQUE,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+---
+
+# 🛠 ALTER TABLE
+```sql
+ALTER TABLE users ADD COLUMN email TEXT;
+```
+
+---
+
+# 🔒 Constraints
+- PRIMARY KEY  
+- FOREIGN KEY  
+- UNIQUE  
+- NOT NULL  
+- CHECK  
+
+```sql
+CHECK (amount > 0)
+```
+
+---
+
+# ⚠ NULL Handling
+```sql
+SELECT COALESCE(phone, 'N/A') FROM customer;
+SELECT NULLIF(10, 10); -- returns NULL
+```
+
+---
+
+# 👓 Views
+```sql
+CREATE VIEW customer_payments AS
+SELECT c.first_name, p.amount
+FROM customer c
+JOIN payment p ON c.customer_id = p.customer_id;
+```
+
+---
+
+# ⚙ SQL Execution Order
+1. FROM  
+2. WHERE  
+3. GROUP BY  
+4. HAVING  
+5. SELECT  
+6. ORDER BY  
+7. LIMIT  
+
+---
+
+# 📝 Practice Problems
+```sql
+SELECT COUNT(*) FROM actor WHERE first_name LIKE 'P%';
+SELECT COUNT(DISTINCT district) FROM address;
+SELECT COUNT(*) FROM film WHERE rating='R' AND replacement_cost BETWEEN 5 AND 15;
+```
+
+---
+
+# 🎉 Done!
+This is your **enhanced SQL documentation file**.
